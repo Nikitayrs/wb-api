@@ -1,0 +1,39 @@
+version: '3.5'
+
+services:
+    app:
+        build: ./docker/images/php81
+        volumes:
+            - ./application:/app
+        ports:
+            - "6969:8000"
+        networks:
+            - cluster
+        depends_on:
+            - db
+        environment:
+            - DB_HOST=db
+            - DB_PORT=3306
+
+    db:
+        image: mariadb:10.6
+        environment:
+            MYSQL_ROOT_PASSWORD: rootpassword
+            MYSQL_DATABASE: laravel
+            MYSQL_USER: laravel
+            MYSQL_PASSWORD: password
+        volumes:
+            - db_data:/var/lib/mysql
+        networks:
+            - cluster
+        ports:
+            - "3306:3306"
+
+networks:
+    cluster:
+        name: cluster
+        external: true
+        driver: bridge
+
+volumes:
+    db_data:

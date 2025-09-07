@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Sale extends Model
+{
+    use HasFactory;
+
+    protected $hidden = [
+        'updated_at',
+        'created_at',
+        'id'
+    ];
+
+    protected $fillable = [
+        'date',
+        'product_id',
+        'quantity',
+        'amount',
+        'total'
+    ];
+
+    protected $casts = [
+        'date' => 'datetime'
+    ];
+}
